@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="Surprise Her ❤️ | @jhoinerlavi">
+    <meta name="instagram" content="https://www.instagram.com/jhoinerlavi/">
+    <title>To You, With All My Heart ❤️ | @jhoinerlavi</title>
+    <link rel="website icon" type="png" href="image/gift3.gif">
+    <link rel="stylesheet" href="mail.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="nav-bar">
+        <a href="index.html?from=letter" class="nav-back-btn" title="Back to Surprise">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Surprise</span>
+        </a>
+    </nav>
+
+    <!-- Floating ambient particles container -->
+    <div id="ambientHearts" class="ambient-hearts-container"></div>
+
+    <div class="warpper preloading">
+        <!-- Interactive Envelope & Letter Section -->
+        <div class="envelope-scene">
+            <div class="envelope-wrapper" id="envelopeWrapper">
+                <!-- Back flap of envelope -->
+                <div class="envelope-back"></div>
+
+                <!-- Letter Paper -->
+                <div class="letter-paper" id="letterPaper">
+                    <div class="letter-stamp">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    
+                    <div class="letter-header">
+                        <span class="letter-date">Forever & Always ✨</span>
+                        <h2 class="letter-title">Dearest,</h2>
+                    </div>
+
+                    <div class="letter-body">
+                        <p class="letter-paragraph">
+                            You might never truly realize the depth of what you mean to me. In a world full of noise, your presence is my favorite sanctuary.
+                        </p>
+                        <p class="letter-paragraph">
+                            Your laugh brings warmth to my coldest days, and your smile turns ordinary moments into memories I cherish forever. Being with you is the sweetest blessing in my life.
+                        </p>
+                        <p class="letter-paragraph letter-signature">
+                            Every beat of my heart quietly whispers your name.<br>
+                            <span class="sig-heart">Yours endlessly, ❤️</span>
+                        </p>
+                    </div>
+
+                    <!-- Interactive Letter Action Buttons -->
+                    <div class="letter-actions">
+                        <button class="action-btn btn-send-love" id="btnSendLove">
+                            <i class="fa-solid fa-heart"></i> Send Love Back 💖
+                        </button>
+                        <button class="action-btn btn-toggle-seal" id="btnToggleSeal" title="Re-fold Letter">
+                            <i class="fa-solid fa-envelope"></i> Fold Letter 💌
+                        </button>
+                    </div>
+
+                    <!-- Decoraciones -->
+                    <div class="letter-dec-left" aria-hidden="true">☁️</div>
+                    <div class="letter-dec-right" aria-hidden="true">💖</div>
+                </div>
+
+                <!-- Envelope Front Structure -->
+                <div class="envelope-front"></div>
+                <div class="envelope-top" id="envelopeTop"></div>
+                
+                <!-- Wax Seal Stamp -->
+                <div class="wax-seal" id="waxSeal" title="Click to Open Your Letter!">
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="seal-text">Open ❤️</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Initial Loader -->
+        <div class="loader-wrapper">
+            <div class="loader">
+                <div class="inner one" style="--i:1;"></div>
+                <div class="inner two" style="--i:1;"></div>
+                <div class="inner three" style="--i:1;"></div>
+                <div class="box-heart">
+                    <div class="heartLoader"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Credits -->
+    <div id="copy">
+		<p class="text-center text-white text-sm">Created with ❤️ by <a
+			href="https://www.instagram.com/jhoinerlavi/" target="_blank">@jhoinerlavi</a></p>
+	</div>
+</body>
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
+<script>
+    $(window).on('load', function(){
+        $('body').removeClass('preloading');
+        $('.loader-wrapper').delay(800).fadeOut('fast');
+        startAmbientHearts();
+    });
+
+    const envelopeWrapper = document.getElementById('envelopeWrapper');
+    const waxSeal = document.getElementById('waxSeal');
+    const btnToggleSeal = document.getElementById('btnToggleSeal');
+    const btnSendLove = document.getElementById('btnSendLove');
+    const ambientHearts = document.getElementById('ambientHearts');
+
+    // Toggle open / close
+    function toggleEnvelope() {
+        envelopeWrapper.classList.toggle('open');
+        if (envelopeWrapper.classList.contains('open')) {
+            burstLove(20);
+        }
+    }
+
+    if (waxSeal) {
+        waxSeal.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleEnvelope();
+        });
+    }
+
+    if (btnToggleSeal) {
+        btnToggleSeal.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleEnvelope();
+        });
+    }
+
+    // Floating heart particle creator
+    function createHeartParticle(x, y) {
+        const heart = document.createElement('div');
+        heart.className = 'ambient-heart';
+        heart.innerHTML = '<i class="fa-solid fa-heart"></i>';
+
+        const size = Math.floor(Math.random() * 20) + 14;
+        const colors = ['#ff2b5d', '#ff6b8b', '#ff4174', '#ff8dc6', '#ffd1dc', '#ffffff'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const left = x ? (x + (Math.random() * 60 - 30)) : Math.random() * window.innerWidth;
+        const top = y ? y : (window.innerHeight + 10);
+        const duration = Math.random() * 3 + 3;
+
+        heart.style.left = `${left}px`;
+        heart.style.top = `${top}px`;
+        heart.style.fontSize = `${size}px`;
+        heart.style.color = color;
+        heart.style.animationDuration = `${duration}s`;
+
+        ambientHearts.appendChild(heart);
+        setTimeout(() => heart.remove(), duration * 1000);
+    }
+
+    function burstLove(count = 30) {
+        const rect = envelopeWrapper.getBoundingClientRect();
+        const startX = rect.left + rect.width / 2;
+        const startY = rect.top + rect.height / 2;
+        for (let i = 0; i < count; i++) {
+            setTimeout(() => {
+                createHeartParticle(startX, startY);
+            }, i * 40);
+        }
+    }
+
+    // Send Love Back button
+    btnSendLove.addEventListener('click', (e) => {
+        e.stopPropagation();
+        btnSendLove.classList.add('sent');
+        btnSendLove.innerHTML = '<i class="fa-solid fa-heart-pulse"></i> Love Received! 💖';
+        burstLove(40);
+        setTimeout(() => {
+            btnSendLove.classList.remove('sent');
+            btnSendLove.innerHTML = '<i class="fa-solid fa-heart"></i> Send More Love 💖';
+        }, 2500);
+    });
+
+    // Continuous gentle ambient floating hearts
+    function startAmbientHearts() {
+        setInterval(() => {
+            if (document.hidden) return;
+            createHeartParticle();
+        }, 600);
+    }
+</script>
+</html>
